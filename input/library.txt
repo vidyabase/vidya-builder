@@ -1,0 +1,66 @@
+<div class="book">Bookname 1</div>
+<div class="code">bk-1</div>
+<div class="cover">bk-1.jpg</div>
+
+<div class="paragraph-centered">This is centered paragraph</div>
+<div class="paragraph-centered"><strong>Centered and bold</strong>, <em>centered and italic</em></strong></div>
+
+<div class="chapter">Chapter 1</div>
+<div class="code">1</div>
+<div class="chapter-title">Chapter title for chapter 1</div>
+<div class="paragraph">Lorem ipsum dolor sit amet...</div> 
+
+<div class="verse">Verse 1 (devanagari)</div>
+<div class="code">1</div>
+<div class="devanagari">पद्य पाठ पंक्ति 1<br />पद्य पाठ पंक्ति 2</div>
+<div class="verse-text">verse text line 1<br />verse text line 2</div>
+<div class="synonyms"><em>word</em> — translation; <em>word</em> — translation; <em>word</em> — translation.</div>
+<div class="translation">This is translation for verse 1</div>
+<div class="paragraph">Quisque nibh quam, pulvinar sed rutrum eu, rutrum ut tortor. In nunc nisl, mattis sit amet nulla et, molestie efficitur sapien. Aliquam erat volutpat. Nunc aliquam vitae quam pellentesque ultrices. Donec odio erat, euismod sit amet leo et, venenatis ullamcorper velit. Aenean feugiat sollicitudin ante ultricies placerat. Praesent iaculis ipsum quis diam posuere cursus. Duis malesuada tempor hendrerit. Nam lectus mauris, pulvinar hendrerit lobortis vel, cursus feugiat ipsum. Cras rhoncus elit elit. Integer finibus leo eget eros pharetra aliquet. Fusce nec risus elit. Suspendisse commodo ipsum aliquam luctus venenatis.</div>
+
+<div class="verse">Verse 2 (bengali)</div>
+<div class="code">2</div>
+<div class="bengali">পদ্যের টেক্সট লাইন ১<br /> পদ্যের টেক্সট লাইন ২</div>
+<div class="verse-text">verse text line 1<br />verse text line 2</div>
+<div class="synonyms"><em>word</em> — translation; <em>word</em> — translation; <em>word</em> — translation.</div>
+<div class="translation">This is translation for verse 2</div>
+<div class="paragraph">Quisque nibh quam, pulvinar sed rutrum eu, rutrum ut tortor. In nunc nisl, mattis sit amet nulla et, molestie efficitur sapien. Aliquam erat volutpat. Nunc aliquam vitae quam pellentesque ultrices. Donec odio erat, euismod sit amet leo et, venenatis ullamcorper velit. Aenean feugiat sollicitudin ante ultricies placerat. Praesent iaculis ipsum quis diam posuere cursus. Duis malesuada tempor hendrerit. Nam lectus mauris, pulvinar hendrerit lobortis vel, cursus feugiat ipsum. Cras rhoncus elit elit. Integer finibus leo eget eros pharetra aliquet. Fusce nec risus elit. Suspendisse commodo ipsum aliquam luctus venenatis.</div>
+
+<div class="chapter">Chapter 2</div>
+<div class="code">2</div>
+<div class="chapter-title">Chapter title for chapter 2</div>
+<div class="paragraph">First paragraph, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ac nisl et ipsum laoreet faucibus. Aenean ullamcorper aliquam lacus, eget venenatis dolor malesuada suscipit. Sed congue sit amet sapien et elementum. Fusce et tempor justo. Pellentesque sapien arcu, consectetur ut congue ut, gravida ac eros. Nam sit amet semper est. Aenean tellus mi, ullamcorper et elit sit amet, cursus auctor lorem. Nam porta posuere finibus. Integer faucibus ac metus at pulvinar. Duis sagittis velit at libero ullamcorper, a auctor libero mollis.</div> 
+<div class="verse-text">verse text line 1<br />verse text line 2</div>
+<div class="reference">VB 1.23</div>
+<div class="paragraph">Second paragraph, Praesent laoreet enim ligula. Curabitur scelerisque nec mauris a tincidunt. Nam maximus accumsan risus ac elementum. In quis molestie lectus. Fusce eget elit tellus. Pellentesque commodo ut sem vitae laoreet. Vestibulum nec hendrerit nulla. Pellentesque id turpis tincidunt, porttitor justo sed, porttitor orci. In ut velit velit. Etiam dapibus lobortis malesuada. Nullam non est libero.</div> 
+<div class="paragraph">Proin vestibulum magna sed velit suscipit, at auctor libero mollis. Ut cursus lobortis odio, non tempor massa euismod vel. Mauris a laoreet nulla, ac commodo leo. Donec scelerisque sollicitudin diam sit amet blandit. Phasellus ullamcorper varius luctus. Donec eu iaculis ligula. Duis lobortis, tellus vitae faucibus iaculis, nisi mi fermentum urna, id efficitur libero nulla ut neque. Proin erat tellus, pharetra vel libero ut, pellentesque facilisis sapien. Phasellus aliquam ante orci, vitae iaculis risus scelerisque at. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Praesent commodo, ex eu mollis accumsan, tortor urna auctor elit, sit amet iaculis ante ipsum sed nisl. Morbi a orci luctus, commodo libero id, molestie erat.</div>
+<div class="paragraph">Quisque nibh quam, pulvinar sed rutrum eu, rutrum ut tortor. In nunc nisl, mattis sit amet nulla et, molestie efficitur sapien. Aliquam erat volutpat. Nunc aliquam vitae quam pellentesque ultrices. Donec odio erat, euismod sit amet leo et, venenatis ullamcorper velit. Aenean feugiat sollicitudin ante ultricies placerat. Praesent iaculis ipsum quis diam posuere cursus. Duis malesuada tempor hendrerit. Nam lectus mauris, pulvinar hendrerit lobortis vel, cursus feugiat ipsum. Cras rhoncus elit elit. Integer finibus leo eget eros pharetra aliquet. Fusce nec risus elit. Suspendisse commodo ipsum aliquam luctus venenatis.</div>
+<div class="sub-chapter">This is heading</div>
+<div class="paragraph">Normal paragraph. Quisque nibh quam, pulvinar sed rutrum eu, rutrum ut tortor.</div>
+<div class="small-heading">Small heading</div>
+<div class="paragraph">Normal paragraph. Quisque nibh quam, pulvinar sed rutrum eu, rutrum ut tortor.</div>
+
+<div class="book">Bookname 2</div>
+<div class="code">bk-2</div>
+<div class="cover">bk-2.png</div>
+
+<div class="chapter">Chapter 1</div>
+<div class="code">1</div>
+<div class="chapter-title">Chapter title for chapter 1</div>
+<div class="paragraph">First paragraph, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ac nisl et ipsum laoreet faucibus. Aenean ullamcorper aliquam lacus, eget venenatis dolor malesuada suscipit. Sed congue sit amet sapien et elementum. Fusce et tempor justo. Pellentesque sapien arcu, consectetur ut congue ut, gravida ac eros. Nam sit amet semper est. Aenean tellus mi, ullamcorper et elit sit amet, cursus auctor lorem. Nam porta posuere finibus. Integer faucibus ac metus at pulvinar. Duis sagittis velit at libero ullamcorper, a auctor libero mollis.</div> 
+<div class="verse-text">verse text line 1<br />verse text line 2</div>
+<div class="reference">VB 1.23</div>
+<div class="paragraph">Second paragraph, Praesent laoreet enim ligula. Curabitur scelerisque nec mauris a tincidunt. Nam maximus accumsan risus ac elementum. In quis molestie lectus. Fusce eget elit tellus. Pellentesque commodo ut sem vitae laoreet. Vestibulum nec hendrerit nulla. Pellentesque id turpis tincidunt, porttitor justo sed, porttitor orci. In ut velit velit. Etiam dapibus lobortis malesuada. Nullam non est libero.</div> 
+<div class="paragraph">Proin vestibulum magna sed velit suscipit, at auctor libero mollis. Ut cursus lobortis odio, non tempor massa euismod vel. Mauris a laoreet nulla, ac commodo leo. Donec scelerisque sollicitudin diam sit amet blandit. Phasellus ullamcorper varius luctus. Donec eu iaculis ligula. Duis lobortis, tellus vitae faucibus iaculis, nisi mi fermentum urna, id efficitur libero nulla ut neque. Proin erat tellus, pharetra vel libero ut, pellentesque facilisis sapien. Phasellus aliquam ante orci, vitae iaculis risus scelerisque at. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Praesent commodo, ex eu mollis accumsan, tortor urna auctor elit, sit amet iaculis ante ipsum sed nisl. Morbi a orci luctus, commodo libero id, molestie erat.</div>
+<div class="paragraph">Quisque nibh quam, pulvinar sed rutrum eu, rutrum ut tortor. In nunc nisl, mattis sit amet nulla et, molestie efficitur sapien. Aliquam erat volutpat. Nunc aliquam vitae quam pellentesque ultrices. Donec odio erat, euismod sit amet leo et, venenatis ullamcorper velit. Aenean feugiat sollicitudin ante ultricies placerat. Praesent iaculis ipsum quis diam posuere cursus. Duis malesuada tempor hendrerit. Nam lectus mauris, pulvinar hendrerit lobortis vel, cursus feugiat ipsum. Cras rhoncus elit elit. Integer finibus leo eget eros pharetra aliquet. Fusce nec risus elit. Suspendisse commodo ipsum aliquam luctus venenatis.</div>
+<div class="sub-chapter">This is heading</div>
+<div class="paragraph">Normal paragraph. Quisque nibh quam, pulvinar sed rutrum eu, rutrum ut tortor.</div>
+<div class="small-heading">Small heading</div>
+<div class="paragraph">Normal paragraph. Quisque nibh quam, pulvinar sed rutrum eu, rutrum ut tortor.</div>
+
+<div class="chapter">Chapter 2</div>
+<div class="code">2</div>
+<div class="chapter-title">Chapter title for chapter 1</div>
+<div class="paragraph">First paragraph, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ac nisl et ipsum laoreet faucibus. Aenean ullamcorper aliquam lacus, eget venenatis dolor malesuada suscipit. Sed congue sit amet sapien et elementum. Fusce et tempor justo. Pellentesque sapien arcu, consectetur ut congue ut, gravida ac eros. Nam sit amet semper est. Aenean tellus mi, ullamcorper et elit sit amet, cursus auctor lorem. Nam porta posuere finibus. Integer faucibus ac metus at pulvinar. Duis sagittis velit at libero ullamcorper, a auctor libero mollis.</div> 
+<div class="chapter-title">Chapter title for chapter 1</div>
+<div class="paragraph">First paragraph, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ac nisl et ipsum laoreet faucibus. Aenean ullamcorper aliquam lacus, eget venenatis dolor malesuada suscipit. Sed congue sit amet sapien et elementum. Fusce et tempor justo. Pellentesque sapien arcu, consectetur ut congue ut, gravida ac eros. Nam sit amet semper est. Aenean tellus mi, ullamcorper et elit sit amet, cursus auctor lorem. Nam porta posuere finibus. Integer faucibus ac metus at pulvinar. Duis sagittis velit at libero ullamcorper, a auctor libero mollis.</div> 
