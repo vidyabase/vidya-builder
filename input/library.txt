@@ -5,6 +5,9 @@
 <div class="paragraph-centered">This is centered paragraph</div>
 <div class="paragraph-centered"><strong>Centered and bold</strong>, <em>centered and italic</em></strong></div>
 
+<div class="canto">Canto 1</div>
+<div class="code">1</div>
+
 <div class="chapter">Chapter 1</div>
 <div class="code">1</div>
 <div class="chapter-title">Chapter title for chapter 1</div>

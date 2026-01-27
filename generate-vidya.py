@@ -487,6 +487,8 @@ class VidyaDatabase:
         match item["record_type"]:
             case "book":
                 self.add_book(item)
+            case "canto":
+                self.add_book(item)
             case "chapter":
                 self.add_chapter(item)
             case "verse":
