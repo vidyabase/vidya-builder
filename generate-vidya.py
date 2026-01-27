@@ -87,6 +87,7 @@ class VidyaDatabase:
         library_file_dir=None,
     ):
         self.records = []
+        self.url_paths_cache = set()  # Cache of URL paths added (including uncommitted)
         self.records_by_id = {}  # Store records by ID for quick lookup
         self.c = None
         self.conn = sqlite3.connect(db_filename)
@@ -114,6 +115,7 @@ class VidyaDatabase:
         self.create_table_books()
         self.create_table_chapters()
         self.create_table_verses()
+        self.create_table_quick_nav()
         # self.create_table_transcripts()
         # self.create_table_letters()
         self.create_table_records()
@@ -157,6 +159,10 @@ class VidyaDatabase:
         self.c.execute(
             """INSERT INTO "main"."db_meta" ("key","value") VALUES (?,?)""",
             ("db_version", json.dumps(self.package_version)),
+        )
+        self.c.execute(
+            """INSERT INTO "main"."db_meta" ("key","value") VALUES (?,?)""",
+            ("quick_nav", json.dumps(True)),
         )
 
     def create_fts_table(self):
@@ -202,7 +208,7 @@ class VidyaDatabase:
         codes.reverse()
 
         # Join with '/' to create URL path
-        url_path = "/".join(codes) if codes else ""
+        url_path = "/" + "/".join(codes) if codes else ""
         return url_path
 
     def create_table_url_paths(self):
@@ -220,19 +226,78 @@ class VidyaDatabase:
 
     def add_url(self, item):
         url_path = self.get_url_path(item)
-        if url_path:  # Only insert if there's a valid URL path
+        if not url_path:  # Only insert if there's a valid URL path
+            return
+
+        # Check if url_path already exists (in cache or database)
+        existing = url_path in self.url_paths_cache
+        if not existing:
+            self.c.execute(
+                "SELECT url_path FROM url_paths WHERE url_path = ?",
+                (url_path,),
+            )
+            existing = self.c.fetchone() is not None
+
+        if existing:
+            # Find all existing paths with suffixes (--1, --2, etc.)
+            # Pattern: base_path--N where N is a number
+            # Start with paths from cache
+            all_paths = [
+                path
+                for path in self.url_paths_cache
+                if path == url_path or path.startswith(url_path + "--")
+            ]
+            # Also check database for paths with suffixes
             self.c.execute(
                 """
-                INSERT INTO url_paths
-                    ("url_path","type","item_id")
-                    VALUES (?,?,?)
+                SELECT url_path FROM url_paths
+                WHERE url_path = ? OR url_path LIKE ? || '--%'
+                ORDER BY url_path
                 """,
-                (
-                    url_path,
-                    item["record_type"],
-                    item["id"],
-                ),
+                (url_path, url_path),
             )
+            db_paths = [row[0] for row in self.c.fetchall()]
+            # Combine and deduplicate
+            all_paths = list(set(all_paths + db_paths))
+
+            # Collect all existing suffix numbers
+            used_suffixes = set()
+            suffix_pattern = re.compile(
+                r"^" + re.escape(url_path) + r"--(\d+)$"
+            )
+            for path in all_paths:
+                if path == url_path:
+                    # The base path exists, mark suffix 0 as used (base path)
+                    used_suffixes.add(0)
+                else:
+                    match = suffix_pattern.match(path)
+                    if match:
+                        suffix_num = int(match.group(1))
+                        used_suffixes.add(suffix_num)
+
+            # Find the first available suffix number starting from 1
+            new_suffix = 1
+            while new_suffix in used_suffixes:
+                new_suffix += 1
+
+            url_path = f"{url_path}--{new_suffix}"
+            print(f"Duplicate url_path replaced with {url_path}")
+
+        # Insert the (possibly modified) url_path
+        self.c.execute(
+            """
+            INSERT INTO url_paths
+                ("url_path","type","item_id")
+                VALUES (?,?,?)
+            """,
+            (
+                url_path,
+                item["record_type"],
+                item["id"],
+            ),
+        )
+        # Add to cache for quick lookup (including uncommitted URLs)
+        self.url_paths_cache.add(url_path)
 
     def create_table_content_tree(self):
         self.c.execute("DROP TABLE IF EXISTS content_tree")
@@ -434,6 +499,73 @@ class VidyaDatabase:
         self.add_into_content_tree(item)
         self.add_url(item)
         self.insert_into_fts(item)
+
+    def create_table_quick_nav(self):
+        self.c.execute("DROP TABLE IF EXISTS quick_nav")
+        self.c.execute(
+            """
+            CREATE TABLE quick_nav (
+                id INTEGER PRIMARY KEY,
+                parent_id INTEGER,  -- NULL for root
+                sort_order INTEGER DEFAULT 0,
+                code TEXT NOT NULL,
+                url_path TEXT NOT NULL
+            );
+            """
+        )
+
+    def populate_quick_nav(self):
+        """Populate the quick_nav table with navigation hierarchy.
+        Maintains source file order using sort_order from content_tree.
+        """
+        print("Populating quick_nav...")
+        hierarchy_types = list(HIERARCHY_LEVELS.keys())
+        placeholders = ",".join(["?"] * len(hierarchy_types))
+
+        # Build map of path -> id for parent lookups
+        path_to_id = {}
+
+        # Fetch all hierarchy items, ordered by sort_order to maintain source file order
+        query = f"""
+            SELECT u.item_id, c.parent_id, c.sort_order, u.url_path 
+            FROM url_paths u
+            JOIN content_tree c ON u.item_id = c.item_id AND u.type = c.type
+            WHERE u.type IN ({placeholders})
+            ORDER BY c.sort_order
+        """
+        self.c.execute(query, hierarchy_types)
+        rows = self.c.fetchall()
+        
+        # First pass: Build path_to_id map for all items
+        # We prioritize "clean" paths (no --suffix) for the map
+        items_to_process = []
+        for row in rows:
+            item_id, parent_id, sort_order, url_path = row
+            items_to_process.append(row)
+            
+            # If path is clean (no suffix), map it
+            if "--" not in url_path:
+                path_to_id[url_path] = item_id
+
+        # Process items and insert into quick_nav
+        to_insert = []
+        for row in items_to_process:
+            item_id, parent_id, sort_order, url_path = row
+            
+            # Skip if it's a suffixed duplicate (e.g. /a/b--1)
+            # We only want the primary node in nav to avoid duplicates
+            if "--" in url_path:
+                continue
+
+            # Extract code from url_path
+            code = url_path.strip("/").split("/")[-1] if url_path else ""
+
+            to_insert.append((item_id, parent_id, sort_order, code, url_path))
+
+        self.c.executemany(
+            "INSERT INTO quick_nav (id, parent_id, sort_order, code, url_path) VALUES (?, ?, ?, ?, ?)",
+            to_insert,
+        )
 
     def create_table_records(self):
         self.c.execute("DROP TABLE IF EXISTS records")
@@ -758,6 +890,11 @@ def main():
         print("Processing record: ", record["id"])
         vidyaDatabase.process_item(record)
 
+    vidyaDatabase.conn.commit()
+    
+    # Populate quick_nav after all items are processed
+    vidyaDatabase.populate_quick_nav()
+    
     vidyaDatabase.conn.commit()
     vidyaDatabase.conn.close()
 
