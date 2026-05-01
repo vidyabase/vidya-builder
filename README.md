@@ -1,18 +1,17 @@
-Vidya Library Generator
-========================
+# Vidya Library Generator
 
 This script parses a library.txt file and creates a hierarchical Vidyabase package file
 (.vidya file) with parent-child relationships for books, chapters, verses, and records.
 
 There is an example library.txt file in the input directory. It shows the basic structure and format that the input file should follow.
 
-REQUIREMENTS
-------------
+## REQUIREMENTS
+
 - Python 3.10 or higher (required for match/case statements)
 - All dependencies are from Python's standard library (no external packages needed)
 
-HOW TO RUN
-----------
+## HOW TO RUN
+
 Basic usage:
     python generate-vidya.py
 
@@ -25,8 +24,8 @@ With custom library file:
 With both custom config and library file:
     python generate-vidya.py -c my-config.conf -l ./path/to/library.txt
 
-COMMAND-LINE ARGUMENTS
-----------------------
+## COMMAND-LINE ARGUMENTS
+
 -c, --config PATH
     Path to config file (default: generate-vidya.conf)
     If not specified, the script looks for generate-vidya.conf in the current directory.
@@ -35,8 +34,8 @@ COMMAND-LINE ARGUMENTS
     Path to library.txt file (overrides config file setting)
     This allows you to override the library_file setting from the config file.
 
-CONFIGURATION FILE
-------------------
+## CONFIGURATION FILE
+
 The script reads settings from a config file (default: generate-vidya.conf).
 The config file uses a simple key=value format (no section headers required).
 
@@ -65,10 +64,10 @@ Example config file (generate-vidya.conf):
 
 Note: Comments start with # and blank lines are ignored.
 
-LIBRARY.TXT FORMAT
-------------------
+## LIBRARY.TXT FORMAT
+
 The library.txt file should contain HTML div elements with class attributes
-that define the hierarchy and content structure.
+that define the hierarchy and content structure. Div should take only one line.
 
 Hierarchy Levels (0 = top level):
     - book (level 0)
